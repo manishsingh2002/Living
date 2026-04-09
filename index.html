@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>LifeOS — Daily Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME TOKENS ===== */
+[data-theme="dark"] {
+  --bg: #080810;
+  --bg2: #0f0f1a;
+  --surface: #13131f;
+  --card: #1a1a2e;
+  --card2: #1f1f35;
+  --border: #2a2a45;
+  --border2: #353558;
+  --text: #eeeef8;
+  --text2: #a0a0c0;
+  --text3: #606080;
+  --accent: #6c63ff;
+  --accent2: #8b85ff;
+  --gold: #f0c060;
+  --gold2: #ffd980;
+  --green: #50d9a0;
+  --green2: #6fefb8;
+  --rose: #ff7090;
+  --teal: #40d0d8;
+  --orange: #ff9050;
+  --shadow: rgba(0,0,0,0.6);
+  --glow: rgba(108,99,255,0.15);
+}
+[data-theme="light"] {
+  --bg: #f0f0fa;
+  --bg2: #e8e8f5;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card2: #f5f5ff;
+  --border: #dcdcf0;
+  --border2: #c8c8e8;
+  --text: #18182a;
+  --text2: #505070;
+  --text3: #9090b0;
+  --accent: #5555ee;
+  --accent2: #7070ff;
+  --gold: #d4a020;
+  --gold2: #e8b840;
+  --green: #28b870;
+  --green2: #40cc88;
+  --rose: #e8406a;
+  --teal: #2090a0;
+  --orange: #d06020;
+  --shadow: rgba(0,0,0,0.12);
+  --glow: rgba(85,85,238,0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html, body {
+  height:100%;
+  font-family:'Manrope',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* ===== APP SHELL ===== */
+.app {
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  max-width:480px;
+  margin:0 auto;
+  position:relative;
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 20px 12px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+  position:relative;
+  z-index:10;
+}
+.topbar-logo {
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:20px;
+  color:var(--text);
+  letter-spacing:-0.5px;
+}
+.topbar-logo span { color:var(--accent); }
+.topbar-right { display:flex; gap:10px; align-items:center; }
+.theme-btn {
+  width:36px; height:36px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--card);
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+  transition:all 0.2s;
+  color:var(--text2);
+}
+.theme-btn:hover { border-color:var(--accent); background:var(--card2); }
+.date-chip {
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--text3);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:5px 10px;
+}
+
+/* ===== PROGRESS HEADER ===== */
+.progress-header {
+  background:var(--surface);
+  padding:14px 20px 16px;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.progress-row {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.progress-label {
+  font-family:'Syne',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:var(--text2);
+  white-space:nowrap;
+}
+.progress-bar-wrap {
+  flex:1;
+  height:8px;
+  background:var(--card2);
+  border-radius:4px;
+  overflow:hidden;
+}
+.progress-bar-fill {
+  height:100%;
+  background:linear-gradient(90deg, var(--accent), var(--green));
+  border-radius:4px;
+  transition:width 0.5s ease;
+}
+.progress-count {
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:var(--accent);
+  white-space:nowrap;
+  font-weight:500;
+}
+.stats-row {
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+.stat-chip {
+  flex:1;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:7px 10px;
+  text-align:center;
+}
+.stat-chip .s-num {
+  font-family:'Syne',sans-serif;
+  font-size:16px;
+  font-weight:800;
+  color:var(--text);
+  line-height:1;
+}
+.stat-chip .s-label {
+  font-size:9px;
+  color:var(--text3);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-top:2px;
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display:flex;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar { display:none; }
+.tab {
+  flex:1;
+  min-width:70px;
+  padding:10px 6px 9px;
+  border:none;
+  background:none;
+  font-family:'Manrope',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  color:var(--text3);
+  cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:all 0.2s;
+  white-space:nowrap;
+  text-align:center;
+}
+.tab.active {
+  color:var(--accent);
+  border-bottom-color:var(--accent);
+}
+.tab-icon { font-size:15px; display:block; margin-bottom:2px; }
+
+/* ===== SCROLL AREA ===== */
+.scroll-area {
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-width:thin;
+  scrollbar-color:var(--border) transparent;
+  padding:0 0 80px;
+}
+.scroll-area::-webkit-scrollbar { width:3px; }
+.scroll-area::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+/* ===== PANELS ===== */
+.panel { display:none; padding:16px; }
+.panel.active { display:block; }
+
+/* ===== SECTION HEADER ===== */
+.section-head {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+  margin-top:4px;
+}
+.section-head h2 {
+  font-family:'Syne',sans-serif;
+  font-size:15px;
+  font-weight:800;
+  color:var(--text);
+  letter-spacing:-0.3px;
+}
+.section-badge {
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;
+  padding:2px 8px;
+  border-radius:20px;
+  background:var(--glow);
+  border:1px solid var(--accent);
+  color:var(--accent);
+  letter-spacing:1px;
+}
+
+/* ===== TASK CARDS ===== */
+.task-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:8px;
+  overflow:hidden;
+  transition:all 0.2s;
+  position:relative;
+}
+.task-card:active { transform:scale(0.99); }
+.task-card.done {
+  opacity:0.65;
+}
+.task-card.done .task-title { text-decoration:line-through; color:var(--text3); }
+
+.task-left-bar {
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:3px;
+  border-radius:3px 0 0 3px;
+}
+
+.task-inner {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:13px 14px 13px 18px;
+}
+
+.task-check {
+  width:22px; height:22px;
+  border-radius:7px;
+  border:2px solid var(--border2);
+  flex-shrink:0;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.2s;
+  margin-top:1px;
+  background:var(--bg2);
+}
+.task-check.checked {
+  background:var(--green);
+  border-color:var(--green);
+}
+.task-check.checked::after {
+  content:'✓';
+  font-size:12px;
+  color:#fff;
+  font-weight:700;
+}
+
+.task-body { flex:1; min-width:0; }
+.task-time-row {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:4px;
+}
+.task-time {
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--text3);
+  font-weight:400;
+}
+.task-tag {
+  font-size:9px;
+  font-family:'JetBrains Mono',monospace;
+  padding:1px 7px;
+  border-radius:20px;
+  font-weight:500;
+  letter-spacing:0.5px;
+}
+.task-title {
+  font-family:'Syne',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:5px;
+  line-height:1.3;
+}
+.task-desc {
+  font-size:12px;
+  color:var(--text2);
+  line-height:1.6;
+}
+.task-pills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:8px;
+}
+.task-pill {
+  font-size:10px;
+  font-family:'JetBrains Mono',monospace;
+  padding:3px 9px;
+  border-radius:20px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  color:var(--text2);
+}
+
+/* color variants */
+.c-gold { background:rgba(240,192,96,0.12); border-color:rgba(240,192,96,0.3); color:var(--gold); }
+.c-green { background:rgba(80,217,160,0.12); border-color:rgba(80,217,160,0.3); color:var(--green); }
+.c-rose { background:rgba(255,112,144,0.12); border-color:rgba(255,112,144,0.3); color:var(--rose); }
+.c-teal { background:rgba(64,208,216,0.12); border-color:rgba(64,208,216,0.3); color:var(--teal); }
+.c-accent { background:rgba(108,99,255,0.12); border-color:rgba(108,99,255,0.3); color:var(--accent2); }
+.c-orange { background:rgba(255,144,80,0.12); border-color:rgba(255,144,80,0.3); color:var(--orange); }
+
+/* ===== DIET PANEL ===== */
+.meal-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:10px;
+  overflow:hidden;
+}
+.meal-header {
+  padding:12px 16px 10px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.meal-name {
+  font-family:'Syne',sans-serif;
+  font-size:14px;
+  font-weight:800;
+  color:var(--text);
+}
+.meal-time-tag {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.meal-cals {
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--gold);
+  font-weight:500;
+}
+.meal-body { padding:12px 16px; }
+.food-row {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  padding:6px 0;
+  border-bottom:1px solid var(--border);
+  gap:10px;
+}
+.food-row:last-child { border-bottom:none; padding-bottom:0; }
+.food-name {
+  font-size:13px;
+  font-weight:500;
+  color:var(--text);
+  flex:1;
+}
+.food-sub {
+  font-size:11px;
+  color:var(--text3);
+  margin-top:2px;
+  font-family:'JetBrains Mono',monospace;
+}
+.food-macros {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:2px;
+  flex-shrink:0;
+}
+.macro-val {
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--text3);
+}
+.food-icon { font-size:18px; margin-right:8px; flex-shrink:0; }
+
+.macro-bar {
+  display:flex;
+  gap:6px;
+  padding:10px 16px;
+  background:var(--card2);
+  border-top:1px solid var(--border);
+}
+.macro-item {
+  flex:1;
+  text-align:center;
+}
+.macro-item .m-val {
+  font-family:'Syne',sans-serif;
+  font-size:14px;
+  font-weight:800;
+  color:var(--text);
+}
+.macro-item .m-label {
+  font-size:9px;
+  font-family:'JetBrains Mono',monospace;
+  color:var(--text3);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+/* ===== EXERCISE PANEL ===== */
+.week-row {
+  display:flex;
+  gap:6px;
+  margin-bottom:14px;
+}
+.day-btn {
+  flex:1;
+  padding:8px 4px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--card);
+  cursor:pointer;
+  text-align:center;
+  transition:all 0.2s;
+}
+.day-btn.today {
+  border-color:var(--accent);
+  background:rgba(108,99,255,0.1);
+}
+.day-btn .d-name {
+  font-size:9px;
+  font-family:'JetBrains Mono',monospace;
+  color:var(--text3);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.day-btn .d-type { font-size:14px; margin:4px 0 2px; }
+.day-btn .d-label { font-size:8px; color:var(--text3); font-family:'JetBrains Mono',monospace; }
+
+.exercise-block {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:8px;
+  overflow:hidden;
+}
+.ex-header {
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.ex-icon {
+  width:38px; height:38px;
+  border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+  flex-shrink:0;
+}
+.ex-info { flex:1; }
+.ex-name {
+  font-family:'Syne',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:var(--text);
+}
+.ex-detail {
+  font-size:11px;
+  color:var(--text3);
+  font-family:'JetBrains Mono',monospace;
+  margin-top:2px;
+}
+.ex-badge {
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;
+  padding:3px 9px;
+  border-radius:20px;
+  font-weight:500;
+}
+.ex-body {
+  padding:0 16px 12px;
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.ex-set {
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:5px 10px;
+  font-size:11px;
+  font-family:'JetBrains Mono',monospace;
+  color:var(--text2);
+}
+
+/* ===== WATER TRACKER ===== */
+.water-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:10px;
+}
+.water-title {
+  font-family:'Syne',sans-serif;
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.water-glasses {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.glass {
+  width:36px; height:36px;
+  border-radius:10px;
+  border:2px solid var(--border);
+  background:var(--bg2);
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+  transition:all 0.2s;
+  opacity:0.4;
+}
+.glass.filled { opacity:1; border-color:var(--teal); background:rgba(64,208,216,0.1); }
+.water-count {
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:var(--teal);
+  text-align:center;
+}
+
+/* ===== SLEEP CARD ===== */
+.sleep-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:10px;
+}
+.sleep-arc {
+  text-align:center;
+  padding:8px 0 12px;
+}
+.sleep-arc .big-num {
+  font-family:'Syne',sans-serif;
+  font-size:42px;
+  font-weight:800;
+  color:var(--text);
+  line-height:1;
+}
+.sleep-arc .big-label {
+  font-size:11px;
+  color:var(--text3);
+  font-family:'JetBrains Mono',monospace;
+  margin-top:4px;
+}
+.sleep-row {
+  display:flex;
+  gap:8px;
+}
+.sleep-stat {
+  flex:1;
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px;
+  text-align:center;
+}
+.sleep-stat .ss-num {
+  font-family:'Syne',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  color:var(--text);
+}
+.sleep-stat .ss-label {
+  font-size:9px;
+  color:var(--text3);
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-top:2px;
+}
+
+/* ===== NOTES PANEL ===== */
+.note-area {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:10px;
+}
+.note-label {
+  font-family:'Syne',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:var(--text2);
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+textarea {
+  width:100%;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  font-family:'Manrope',sans-serif;
+  font-size:13px;
+  padding:10px 12px;
+  resize:none;
+  outline:none;
+  line-height:1.6;
+  transition:border-color 0.2s;
+}
+textarea:focus { border-color:var(--accent); }
+textarea::placeholder { color:var(--text3); }
+
+.mood-row {
+  display:flex;
+  gap:8px;
+  margin-top:6px;
+}
+.mood-btn {
+  flex:1;
+  padding:10px 4px;
+  border-radius:10px;
+  border:2px solid var(--border);
+  background:var(--card);
+  cursor:pointer;
+  text-align:center;
+  font-size:20px;
+  transition:all 0.2s;
+  line-height:1;
+}
+.mood-btn.selected { border-color:var(--accent); background:rgba(108,99,255,0.12); }
+.mood-label { font-size:8px; font-family:'JetBrains Mono',monospace; color:var(--text3); margin-top:4px; letter-spacing:0.5px; }
+
+.energy-row {
+  display:flex;
+  gap:6px;
+  margin-top:6px;
+}
+.energy-btn {
+  flex:1;
+  height:32px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--card2);
+  cursor:pointer;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--text3);
+  transition:all 0.2s;
+}
+.energy-btn.selected { border-color:var(--gold); background:rgba(240,192,96,0.12); color:var(--gold); }
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+  display:flex;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:8px 0 12px;
+  flex-shrink:0;
+  position:relative;
+  z-index:10;
+}
+.nav-btn {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  padding:4px 0;
+  transition:all 0.2s;
+}
+.nav-btn .n-icon { font-size:20px; line-height:1; }
+.nav-btn .n-label {
+  font-size:9px;
+  font-family:'JetBrains Mono',monospace;
+  color:var(--text3);
+  letter-spacing:0.5px;
+  text-transform:uppercase;
+}
+.nav-btn.active .n-label { color:var(--accent); }
+.nav-btn .n-dot {
+  width:4px; height:4px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:0;
+  transition:opacity 0.2s;
+}
+.nav-btn.active .n-dot { opacity:1; }
+
+/* ===== TOAST ===== */
+.toast {
+  position:fixed;
+  bottom:90px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 20px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--text);
+  opacity:0;
+  transition:all 0.3s;
+  z-index:100;
+  white-space:nowrap;
+  box-shadow:0 8px 32px var(--shadow);
+  pointer-events:none;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ===== CONFETTI PARTICLE ===== */
+@keyframes confetti-fall {
+  0% { transform:translateY(-10px) rotate(0deg); opacity:1; }
+  100% { transform:translateY(60px) rotate(360deg); opacity:0; }
+}
+.confetti-p {
+  position:fixed;
+  width:8px; height:8px;
+  border-radius:2px;
+  pointer-events:none;
+  animation:confetti-fall 0.8s ease forwards;
+  z-index:200;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.task-card { animation:slideUp 0.3s ease both; }
+
+/* ===== SCROLLBAR HIDE MOBILE ===== */
+@media (max-width:480px) {
+  .app { max-width:100%; }
+}
+
+.divider-sm {
+  height:1px;
+  background:var(--border);
+  margin:4px 0 14px;
+  border-radius:1px;
+}
+
+.info-banner {
+  background:linear-gradient(135deg, rgba(108,99,255,0.12), rgba(80,217,160,0.08));
+  border:1px solid rgba(108,99,255,0.25);
+  border-radius:12px;
+  padding:12px 14px;
+  margin-bottom:12px;
+  font-size:12px;
+  color:var(--text2);
+  line-height:1.6;
+}
+.info-banner strong { color:var(--accent2); }
+
+.reset-btn {
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text3);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  cursor:pointer;
+  margin-top:6px;
+  transition:all 0.2s;
+}
+.reset-btn:hover { border-color:var(--rose); color:var(--rose); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-logo">Life<span>OS</span></div>
+    <div class="topbar-right">
+      <div class="date-chip" id="dateChip">Apr 9</div>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PROGRESS HEADER -->
+  <div class="progress-header">
+    <div class="progress-row">
+      <div class="progress-label">TODAY</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+      </div>
+      <div class="progress-count" id="progressCount">0/0</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-chip">
+        <div class="s-num" id="statDone">0</div>
+        <div class="s-label">Done</div>
+      </div>
+      <div class="stat-chip">
+        <div class="s-num" id="statLeft">0</div>
+        <div class="s-label">Left</div>
+      </div>
+      <div class="stat-chip">
+        <div class="s-num" id="statWater">0</div>
+        <div class="s-label">Glasses</div>
+      </div>
+      <div class="stat-chip">
+        <div class="s-num" id="statStreak">1</div>
+        <div class="s-label">Streak🔥</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('schedule',this)">
+      <span class="tab-icon">📋</span>Schedule
+    </button>
+    <button class="tab" onclick="switchTab('diet',this)">
+      <span class="tab-icon">🥗</span>Diet
+    </button>
+    <button class="tab" onclick="switchTab('exercise',this)">
+      <span class="tab-icon">💪</span>Exercise
+    </button>
+    <button class="tab" onclick="switchTab('wellness',this)">
+      <span class="tab-icon">💧</span>Wellness
+    </button>
+    <button class="tab" onclick="switchTab('journal',this)">
+      <span class="tab-icon">📓</span>Journal
+    </button>
+  </div>
+
+  <!-- SCROLL AREA -->
+  <div class="scroll-area">
+
+    <!-- ======= SCHEDULE PANEL ======= -->
+    <div class="panel active" id="panel-schedule">
+
+      <div class="info-banner">
+        <strong>Your Day at a Glance</strong> — Tap any task to mark it complete. Built around your 6:30am wake / 7am leave / 7–7:30pm return schedule.
+      </div>
+
+      <div class="section-head">
+        <h2>🌅 Morning Routine</h2>
+        <div class="section-badge">6:30–7:00 AM</div>
+      </div>
+
+      <div class="task-card" id="t1">
+        <div class="task-left-bar" style="background:var(--gold)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t1')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">6:30 AM</span>
+              <span class="task-tag c-gold">WAKE UP</span>
+            </div>
+            <div class="task-title">Hydrate & Activate</div>
+            <div class="task-desc">Drink 500ml water immediately. No phone for 10 mins. Splash cold water on face. 5 deep breaths. Set your intention for the day.</div>
+            <div class="task-pills">
+              <span class="task-pill">500ml water</span>
+              <span class="task-pill">No phone</span>
+              <span class="task-pill">Cold splash</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card" id="t2">
+        <div class="task-left-bar" style="background:var(--rose)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t2')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">6:35 AM</span>
+              <span class="task-tag c-rose">EXERCISE</span>
+            </div>
+            <div class="task-title">Morning Movement (20 min)</div>
+            <div class="task-desc"><b>Day A (Mon/Wed/Fri):</b> Bodyweight — 3×15 push-ups, 3×20 squats, 2min plank, 3×12 lunges.<br><b>Day B (Tue/Thu):</b> 15 min brisk walk/jog + 5 min full body stretch.</div>
+            <div class="task-pills">
+              <span class="task-pill">20 min total</span>
+              <span class="task-pill">Stretch always</span>
+              <span class="task-pill">No excuses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card" id="t3">
+        <div class="task-left-bar" style="background:var(--green)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t3')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">6:55 AM</span>
+              <span class="task-tag c-green">BREAKFAST</span>
+            </div>
+            <div class="task-title">Power Breakfast</div>
+            <div class="task-desc">3 boiled/scrambled eggs + 1 banana + 1 cup green tea or black coffee. OR oats + Greek yogurt + mixed nuts + honey. Eat slowly. Do NOT skip.</div>
+            <div class="task-pills">
+              <span class="task-pill">~450 kcal</span>
+              <span class="task-pill">High protein</span>
+              <span class="task-pill">Prep night before</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:18px;">
+        <h2>🚗 Commute</h2>
+        <div class="section-badge">7:00 AM</div>
+      </div>
+
+      <div class="task-card" id="t4">
+        <div class="task-left-bar" style="background:var(--teal)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t4')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">7:00 AM</span>
+              <span class="task-tag c-teal">MINDSET</span>
+            </div>
+            <div class="task-title">Commute — Think, Don't React</div>
+            <div class="task-desc">No news, no doomscrolling. Listen to 1 podcast episode or drive in silence. Mentally list your TOP 3 priorities for today. Arrive ready, not anxious.</div>
+            <div class="task-pills">
+              <span class="task-pill">Podcast or silence</span>
+              <span class="task-pill">Plan top 3 tasks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:18px;">
+        <h2>💼 Work — Morning Block</h2>
+        <div class="section-badge">7:30–1:00 PM</div>
+      </div>
+
+      <div class="task-card" id="t5">
+        <div class="task-left-bar" style="background:var(--accent)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t5')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">7:30 AM</span>
+              <span class="task-tag c-accent">DEEP WORK</span>
+            </div>
+            <div class="task-title">Priority Task #1 (90 min)</div>
+            <div class="task-desc">Your hardest, most creative task. Brain is sharpest now. No meetings, no calls. Put phone on DND. Work in full 90-min focus sprint. Water on desk.</div>
+            <div class="task-pills">
+              <span class="task-pill">Phone on DND</span>
+              <span class="task-pill">No multitasking</span>
+              <span class="task-pill">Hardest task first</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card" id="t6">
+        <div class="task-left-bar" style="background:var(--accent)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t6')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">9:10 AM</span>
+              <span class="task-tag c-accent">BREAK</span>
+            </div>
+            <div class="task-title">Micro-Break + Hydration</div>
+            <div class="task-desc">Stand up. Drink 300ml water. Walk to window or step outside for 5 min. Do 10 neck rolls. Eyes off screen. This prevents the mid-morning crash.</div>
+            <div class="task-pills">
+              <span class="task-pill">300ml water</span>
+              <span class="task-pill">Stand & stretch</span>
+              <span class="task-pill">Eyes off screen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card" id="t7">
+        <div class="task-left-bar" style="background:var(--orange)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t7')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">11:00 AM</span>
+              <span class="task-tag c-orange">SNACK</span>
+            </div>
+            <div class="task-title">Mid-Morning Snack</div>
+            <div class="task-desc">Small handful of mixed nuts (almonds, walnuts) OR 1 fruit (apple/pear). Prevents blood sugar crash before lunch. Drink another 300ml water here.</div>
+            <div class="task-pills">
+              <span class="task-pill">~150 kcal</span>
+              <span class="task-pill">No junk</span>
+              <span class="task-pill">300ml water</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:18px;">
+        <h2>🍽️ Lunch Break</h2>
+        <div class="section-badge">1:00 PM</div>
+      </div>
+
+      <div class="task-card" id="t8">
+        <div class="task-left-bar" style="background:var(--green)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t8')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">1:00 PM</span>
+              <span class="task-tag c-green">LUNCH</span>
+            </div>
+            <div class="task-title">Real Food Lunch — Away From Desk</div>
+            <div class="task-desc">Rice/roti + dal or chicken/fish + 1 cup vegetables. Eat slowly. No screens during eating. Take a 10-min walk after — this is one of the highest ROI habits you can build.</div>
+            <div class="task-pills">
+              <span class="task-pill">~600 kcal</span>
+              <span class="task-pill">Leave desk</span>
+              <span class="task-pill">Walk after</span>
+              <span class="task-pill">No fast food</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:18px;">
+        <h2>💼 Work — Afternoon Block</h2>
+        <div class="section-badge">2:00–7:00 PM</div>
+      </div>
+
+      <div class="task-card" id="t9">
+        <div class="task-left-bar" style="background:var(--accent)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t9')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">2:00 PM</span>
+              <span class="task-tag c-accent">WORK</span>
+            </div>
+            <div class="task-title">Meetings / Collaborative Work</div>
+            <div class="task-desc">Schedule all meetings, calls, reviews here. Your brain is still analytical but creative peak is done. Use afternoon for execution, not deep thinking.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card" id="t10">
+        <div class="task-left-bar" style="background:var(--orange)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t10')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">3:30 PM</span>
+              <span class="task-tag c-orange">SNACK</span>
+            </div>
+            <div class="task-title">Afternoon Snack + Hydration</div>
+            <div class="task-desc">Greek yogurt OR a fruit OR a small handful of roasted chickpeas. 400ml water. NO caffeine after 3pm — it will destroy your 10pm sleep. This is the rule.</div>
+            <div class="task-pills">
+              <span class="task-pill">~200 kcal</span>
+              <span class="task-pill">No caffeine after 3pm</span>
+              <span class="task-pill">400ml water</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card" id="t11">
+        <div class="task-left-bar" style="background:var(--accent)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t11')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">6:30 PM</span>
+              <span class="task-tag c-accent">WRAP UP</span>
+            </div>
+            <div class="task-title">Day Wrap-Up (15 min)</div>
+            <div class="task-desc">Write tomorrow's top 3 tasks. Clear your inbox or desk. Mentally close the workday. This signals your brain "work is done." Critical transition ritual.</div>
+            <div class="task-pills">
+              <span class="task-pill">Write tomorrow's tasks</span>
+              <span class="task-pill">Clear desk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:18px;">
+        <h2>🚗 Commute Home</h2>
+        <div class="section-badge">7:00–7:30 PM</div>
+      </div>
+
+      <div class="task-card" id="t12">
+        <div class="task-left-bar" style="background:var(--teal)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t12')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">7:00 PM</span>
+              <span class="task-tag c-teal">DECOMPRESS</span>
+            </div>
+            <div class="task-title">Mental Shutdown — Commute Home</div>
+            <div class="task-desc">No problem-solving on the drive. Music, calm podcast, or silence. Arrive home as a person, not an employee. This transition is critical for recovery.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:18px;">
+        <h2>🌙 Evening Recovery</h2>
+        <div class="section-badge">7:30–10:00 PM</div>
+      </div>
+
+      <div class="task-card" id="t13">
+        <div class="task-left-bar" style="background:var(--rose)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t13')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">7:30 PM</span>
+              <span class="task-tag c-rose">RESET</span>
+            </div>
+            <div class="task-title">Change Clothes + Mode Switch</div>
+            <div class="task-desc">Physically change clothes. This is a psychological reset — you are signaling to your body and brain: "I am home now." Take 5 mins for yourself. Breathe.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card" id="t14">
+        <div class="task-left-bar" style="background:var(--green)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t14')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">8:00 PM</span>
+              <span class="task-tag c-green">DINNER</span>
+            </div>
+            <div class="task-title">Light Dinner (Eat by 8:30 PM)</div>
+            <div class="task-desc">Soup + 1 roti OR eggs + vegetables OR dal + small rice. Light and warm. No heavy carbs or oily food at night — it disrupts sleep quality severely. Eat slowly.</div>
+            <div class="task-pills">
+              <span class="task-pill">~400 kcal</span>
+              <span class="task-pill">Eat by 8:30</span>
+              <span class="task-pill">No screens during</span>
+              <span class="task-pill">Light only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card" id="t15">
+        <div class="task-left-bar" style="background:var(--gold)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t15')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">9:00 PM</span>
+              <span class="task-tag c-gold">YOU TIME</span>
+            </div>
+            <div class="task-title">Enjoy Something Real</div>
+            <div class="task-desc">Spend 30–40 min doing 1 thing you genuinely enjoy — not related to work, finance, or stocks. Family, a hobby, a walk, music, reading. This is mandatory recovery, not optional.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card" id="t16">
+        <div class="task-left-bar" style="background:var(--accent)"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t16')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">9:30 PM</span>
+              <span class="task-tag c-accent">WIND DOWN</span>
+            </div>
+            <div class="task-title">Wind Down Ritual (30 min)</div>
+            <div class="task-desc">Dim lights. Phone in grayscale or another room. Choose ONE: physical book, 10-min stretch, or write 3 gratitudes. No finance content. Prep tomorrow's clothes + bag.</div>
+            <div class="task-pills">
+              <span class="task-pill">Dim lights</span>
+              <span class="task-pill">No screens</span>
+              <span class="task-pill">3 gratitudes</span>
+              <span class="task-pill">Prep tomorrow</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card" id="t17">
+        <div class="task-left-bar" style="background:#5050a0"></div>
+        <div class="task-inner">
+          <div class="task-check" onclick="toggleTask('t17')"></div>
+          <div class="task-body">
+            <div class="task-time-row">
+              <span class="task-time">10:00 PM</span>
+              <span class="task-tag" style="background:rgba(80,80,160,0.15);border-color:rgba(80,80,160,0.35);color:#8888cc">SLEEP</span>
+            </div>
+            <div class="task-title">💤 Sleep — 8.5 Hours</div>
+            <div class="task-desc">Lights out by 10pm. Room cool + dark. No phone in bed. Target 10pm–6:30am. Sleep is not wasted time — it's when your brain consolidates, your body repairs, and hormones reset. This is the most powerful thing on this list.</div>
+            <div class="task-pills">
+              <span class="task-pill">10pm sharp</span>
+              <span class="task-pill">Cool room</span>
+              <span class="task-pill">Phone outside</span>
+              <span class="task-pill">8.5 hrs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="reset-btn" onclick="resetTasks()">↺ Reset All Tasks for Today</button>
+    </div>
+
+    <!-- ======= DIET PANEL ======= -->
+    <div class="panel" id="panel-diet">
+
+      <div class="info-banner">
+        <strong>~1,800–2,000 kcal/day</strong> — High protein, moderate carbs, low sugar. Built for sustained energy and a busy workday. Adjust portions if you're heavier/lighter.
+      </div>
+
+      <!-- Breakfast -->
+      <div class="meal-card">
+        <div class="meal-header">
+          <div class="meal-name">🌅 Breakfast</div>
+          <div class="meal-time-tag">
+            <span class="meal-cals">~450 kcal</span>
+            <span class="task-tag c-gold">6:55 AM</span>
+          </div>
+        </div>
+        <div class="meal-body">
+          <div class="food-row">
+            <span class="food-icon">🥚</span>
+            <div>
+              <div class="food-name">3 Eggs (boiled or scrambled)</div>
+              <div class="food-sub">with minimal oil or butter</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">18g protein</span>
+              <span class="macro-val">216 kcal</span>
+            </div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">🍌</span>
+            <div>
+              <div class="food-name">1 Banana</div>
+              <div class="food-sub">or 1 apple — natural energy</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">2g protein</span>
+              <span class="macro-val">90 kcal</span>
+            </div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">☕</span>
+            <div>
+              <div class="food-name">Black Coffee or Green Tea</div>
+              <div class="food-sub">no sugar, max 1-2 cups/day total</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">5 kcal</span>
+            </div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">💧</span>
+            <div>
+              <div class="food-name">500ml Water</div>
+              <div class="food-sub">First thing on waking, before coffee</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">0 kcal</span>
+            </div>
+          </div>
+        </div>
+        <div class="macro-bar">
+          <div class="macro-item"><div class="m-val" style="color:var(--rose)">20g</div><div class="m-label">Protein</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--gold)">35g</div><div class="m-label">Carbs</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--teal)">14g</div><div class="m-label">Fats</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--green)">450</div><div class="m-label">Kcal</div></div>
+        </div>
+      </div>
+
+      <!-- Mid Morning Snack -->
+      <div class="meal-card">
+        <div class="meal-header">
+          <div class="meal-name">🥜 Mid-Morning Snack</div>
+          <div class="meal-time-tag">
+            <span class="meal-cals">~150 kcal</span>
+            <span class="task-tag c-orange">11:00 AM</span>
+          </div>
+        </div>
+        <div class="meal-body">
+          <div class="food-row">
+            <span class="food-icon">🥜</span>
+            <div>
+              <div class="food-name">Mixed Nuts (20–25g)</div>
+              <div class="food-sub">Almonds + walnuts + cashews — brain fuel</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">5g protein</span>
+              <span class="macro-val">150 kcal</span>
+            </div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">💧</span>
+            <div>
+              <div class="food-name">300ml Water</div>
+              <div class="food-sub">Running total: 800ml by now</div>
+            </div>
+            <div class="food-macros"><span class="macro-val">0 kcal</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lunch -->
+      <div class="meal-card">
+        <div class="meal-header">
+          <div class="meal-name">🍛 Lunch</div>
+          <div class="meal-time-tag">
+            <span class="meal-cals">~600 kcal</span>
+            <span class="task-tag c-green">1:00 PM</span>
+          </div>
+        </div>
+        <div class="meal-body">
+          <div class="food-row">
+            <span class="food-icon">🍚</span>
+            <div>
+              <div class="food-name">1 cup Cooked Rice or 2 Rotis</div>
+              <div class="food-sub">Prefer brown rice or whole wheat roti</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">5g protein</span>
+              <span class="macro-val">200 kcal</span>
+            </div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">🍗</span>
+            <div>
+              <div class="food-name">100g Chicken Breast or Fish</div>
+              <div class="food-sub">OR 1 cup dal / rajma / chole (veg option)</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">25g protein</span>
+              <span class="macro-val">165 kcal</span>
+            </div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">🥦</span>
+            <div>
+              <div class="food-name">1 cup Cooked Vegetables</div>
+              <div class="food-sub">Sabzi, stir-fry, or salad — any color</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">3g protein</span>
+              <span class="macro-val">80 kcal</span>
+            </div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">🥗</span>
+            <div>
+              <div class="food-name">Small Cucumber / Tomato Salad</div>
+              <div class="food-sub">With lemon + black salt</div>
+            </div>
+            <div class="food-macros"><span class="macro-val">20 kcal</span></div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">💧</span>
+            <div>
+              <div class="food-name">300ml Water with Meal</div>
+              <div class="food-sub">Total: ~1.1L by early afternoon</div>
+            </div>
+            <div class="food-macros"><span class="macro-val">0 kcal</span></div>
+          </div>
+        </div>
+        <div class="macro-bar">
+          <div class="macro-item"><div class="m-val" style="color:var(--rose)">33g</div><div class="m-label">Protein</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--gold)">65g</div><div class="m-label">Carbs</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--teal)">10g</div><div class="m-label">Fats</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--green)">600</div><div class="m-label">Kcal</div></div>
+        </div>
+      </div>
+
+      <!-- Afternoon Snack -->
+      <div class="meal-card">
+        <div class="meal-header">
+          <div class="meal-name">🍎 Afternoon Snack</div>
+          <div class="meal-time-tag">
+            <span class="meal-cals">~200 kcal</span>
+            <span class="task-tag c-orange">3:30 PM</span>
+          </div>
+        </div>
+        <div class="meal-body">
+          <div class="food-row">
+            <span class="food-icon">🥛</span>
+            <div>
+              <div class="food-name">Greek Yogurt (100g) + Fruit</div>
+              <div class="food-sub">OR roasted chickpeas OR 1 banana + peanut butter</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">10g protein</span>
+              <span class="macro-val">200 kcal</span>
+            </div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">💧</span>
+            <div>
+              <div class="food-name">400ml Water</div>
+              <div class="food-sub">⚠️ ZERO caffeine after this point</div>
+            </div>
+            <div class="food-macros"><span class="macro-val">0 kcal</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dinner -->
+      <div class="meal-card">
+        <div class="meal-header">
+          <div class="meal-name">🌙 Dinner</div>
+          <div class="meal-time-tag">
+            <span class="meal-cals">~400 kcal</span>
+            <span class="task-tag c-rose">8:00 PM</span>
+          </div>
+        </div>
+        <div class="meal-body">
+          <div class="food-row">
+            <span class="food-icon">🍲</span>
+            <div>
+              <div class="food-name">1 bowl Vegetable Soup or Dal</div>
+              <div class="food-sub">Warm, light. Avoid heavy curries.</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">8g protein</span>
+              <span class="macro-val">150 kcal</span>
+            </div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">🫓</span>
+            <div>
+              <div class="food-name">1–2 Rotis or Small Rice Portion</div>
+              <div class="food-sub">Half your lunch portion. Light is the rule.</div>
+            </div>
+            <div class="food-macros">
+              <span class="macro-val">4g protein</span>
+              <span class="macro-val">160 kcal</span>
+            </div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">🥗</span>
+            <div>
+              <div class="food-name">Salad or Cooked Greens</div>
+              <div class="food-sub">Spinach, broccoli, beans, cucumber</div>
+            </div>
+            <div class="food-macros"><span class="macro-val">60 kcal</span></div>
+          </div>
+          <div class="food-row">
+            <span class="food-icon">🫖</span>
+            <div>
+              <div class="food-name">Chamomile or Turmeric Tea</div>
+              <div class="food-sub">Optional, no sugar. Aids sleep + digestion.</div>
+            </div>
+            <div class="food-macros"><span class="macro-val">5 kcal</span></div>
+          </div>
+        </div>
+        <div class="macro-bar">
+          <div class="macro-item"><div class="m-val" style="color:var(--rose)">12g</div><div class="m-label">Protein</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--gold)">55g</div><div class="m-label">Carbs</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--teal)">5g</div><div class="m-label">Fats</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--green)">400</div><div class="m-label">Kcal</div></div>
+        </div>
+      </div>
+
+      <div class="meal-card">
+        <div class="meal-header">
+          <div class="meal-name">📊 Daily Totals</div>
+        </div>
+        <div class="macro-bar" style="border-top:none">
+          <div class="macro-item"><div class="m-val" style="color:var(--rose);font-size:20px">75g</div><div class="m-label">Protein</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--gold);font-size:20px">200g</div><div class="m-label">Carbs</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--teal);font-size:20px">40g</div><div class="m-label">Fats</div></div>
+          <div class="macro-item"><div class="m-val" style="color:var(--green);font-size:20px">1,800</div><div class="m-label">Kcal</div></div>
+        </div>
+        <div style="padding:10px 16px 14px;font-size:11px;color:var(--text3);font-family:'JetBrains Mono',monospace;line-height:1.7;">
+          ⚠️ Foods to AVOID: Packaged juices · Soda · Deep fried daily · Maida bread · Energy drinks · Alcohol on weeknights · Skipping meals
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= EXERCISE PANEL ======= -->
+    <div class="panel" id="panel-exercise">
+
+      <div class="info-banner">
+        <strong>20 min/day is enough to transform your health.</strong> You don't need a gym. Consistency beats intensity. Never miss twice.
+      </div>
+
+      <div class="section-head">
+        <h2>📅 Weekly Plan</h2>
+      </div>
+
+      <div class="week-row">
+        <div class="day-btn" id="day-mon"><div class="d-name">MON</div><div class="d-type">💪</div><div class="d-label">Strength</div></div>
+        <div class="day-btn" id="day-tue"><div class="d-name">TUE</div><div class="d-type">🏃</div><div class="d-label">Cardio</div></div>
+        <div class="day-btn" id="day-wed"><div class="d-name">WED</div><div class="d-type">💪</div><div class="d-label">Strength</div></div>
+        <div class="day-btn" id="day-thu"><div class="d-name">THU</div><div class="d-type">🏃</div><div class="d-label">Cardio</div></div>
+        <div class="day-btn" id="day-fri"><div class="d-name">FRI</div><div class="d-type">💪</div><div class="d-label">Strength</div></div>
+        <div class="day-btn" id="day-sat"><div class="d-name">SAT</div><div class="d-type">🚶</div><div class="d-label">Long Walk</div></div>
+        <div class="day-btn" id="day-sun"><div class="d-name">SUN</div><div class="d-type">😴</div><div class="d-label">Rest</div></div>
+      </div>
+
+      <div class="section-head" style="margin-top:8px;">
+        <h2>💪 Strength Days (Mon/Wed/Fri)</h2>
+        <div class="section-badge">20 MIN</div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="ex-header">
+          <div class="ex-icon" style="background:rgba(255,112,144,0.12)">🫸</div>
+          <div class="ex-info">
+            <div class="ex-name">Push-Ups</div>
+            <div class="ex-detail">Chest · Shoulders · Triceps</div>
+          </div>
+          <div class="ex-badge c-rose">3 sets</div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-set">Week 1–2: 10 reps</div>
+          <div class="ex-set">Week 3–4: 12 reps</div>
+          <div class="ex-set">Month 2+: 15+ reps</div>
+          <div class="ex-set">Rest: 60 sec</div>
+        </div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="ex-header">
+          <div class="ex-icon" style="background:rgba(108,99,255,0.12)">🦵</div>
+          <div class="ex-info">
+            <div class="ex-name">Bodyweight Squats</div>
+            <div class="ex-detail">Quads · Glutes · Hamstrings</div>
+          </div>
+          <div class="ex-badge c-accent">3 sets</div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-set">Week 1–2: 15 reps</div>
+          <div class="ex-set">Week 3–4: 20 reps</div>
+          <div class="ex-set">Month 2+: Add pause at bottom</div>
+          <div class="ex-set">Rest: 60 sec</div>
+        </div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="ex-header">
+          <div class="ex-icon" style="background:rgba(80,217,160,0.12)">⬛</div>
+          <div class="ex-info">
+            <div class="ex-name">Plank Hold</div>
+            <div class="ex-detail">Core · Lower back · Stability</div>
+          </div>
+          <div class="ex-badge c-green">2 sets</div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-set">Week 1: 30 sec</div>
+          <div class="ex-set">Week 2: 45 sec</div>
+          <div class="ex-set">Week 3+: 60 sec</div>
+          <div class="ex-set">Month 2+: 90 sec</div>
+        </div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="ex-header">
+          <div class="ex-icon" style="background:rgba(240,192,96,0.12)">🚶</div>
+          <div class="ex-info">
+            <div class="ex-name">Reverse Lunges</div>
+            <div class="ex-detail">Legs · Balance · Glutes</div>
+          </div>
+          <div class="ex-badge c-gold">3 sets</div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-set">Week 1–2: 10 each leg</div>
+          <div class="ex-set">Week 3+: 12 each leg</div>
+          <div class="ex-set">Rest: 60 sec</div>
+        </div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="ex-header">
+          <div class="ex-icon" style="background:rgba(64,208,216,0.12)">🌊</div>
+          <div class="ex-info">
+            <div class="ex-name">Full Body Stretch</div>
+            <div class="ex-detail">Flexibility · Recovery · Prevent injury</div>
+          </div>
+          <div class="ex-badge c-teal">5 min</div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-set">Neck rolls</div>
+          <div class="ex-set">Shoulder stretch</div>
+          <div class="ex-set">Hip flexor stretch</div>
+          <div class="ex-set">Child's pose</div>
+          <div class="ex-set">Hamstring stretch</div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:18px;">
+        <h2>🏃 Cardio Days (Tue/Thu)</h2>
+        <div class="section-badge">20 MIN</div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="ex-header">
+          <div class="ex-icon" style="background:rgba(64,208,216,0.12)">🏃</div>
+          <div class="ex-info">
+            <div class="ex-name">Brisk Walk or Jog</div>
+            <div class="ex-detail">Heart health · Mood · Fat burn</div>
+          </div>
+          <div class="ex-badge c-teal">15 min</div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-set">Month 1: Brisk walk</div>
+          <div class="ex-set">Month 2: Walk + jog intervals</div>
+          <div class="ex-set">Month 3+: Steady jog</div>
+          <div class="ex-set">Pace: Slightly breathless</div>
+        </div>
+      </div>
+
+      <div class="exercise-block">
+        <div class="ex-header">
+          <div class="ex-icon" style="background:rgba(240,192,96,0.12)">🧘</div>
+          <div class="ex-info">
+            <div class="ex-name">Cool Down + Breathing</div>
+            <div class="ex-detail">Nervous system reset</div>
+          </div>
+          <div class="ex-badge c-gold">5 min</div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-set">Slow walk 2 min</div>
+          <div class="ex-set">4-7-8 breathing x3</div>
+          <div class="ex-set">Standing stretch</div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:18px;">
+        <h2>📈 30-Day Progression</h2>
+      </div>
+      <div class="meal-card">
+        <div class="meal-body">
+          <div class="food-row"><span class="food-icon">1️⃣</span><div><div class="food-name">Week 1</div><div class="food-sub">Just show up. Low reps, short duration. Form over everything.</div></div></div>
+          <div class="food-row"><span class="food-icon">2️⃣</span><div><div class="food-name">Week 2</div><div class="food-sub">Add 2 reps to each exercise. Increase walk to 18 min.</div></div></div>
+          <div class="food-row"><span class="food-icon">3️⃣</span><div><div class="food-name">Week 3</div><div class="food-sub">Add 1 more set to push-ups and squats. Plank 60 sec.</div></div></div>
+          <div class="food-row"><span class="food-icon">4️⃣</span><div><div class="food-name">Week 4</div><div class="food-sub">Review energy levels. Feel the difference. Celebrate consistency.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= WELLNESS PANEL ======= -->
+    <div class="panel" id="panel-wellness">
+
+      <!-- Water Tracker -->
+      <div class="water-card">
+        <div class="water-title">💧 Water Tracker — Goal: 12 glasses (3L)</div>
+        <div class="water-glasses" id="waterGlasses"></div>
+        <div class="water-count" id="waterCount">0 / 12 glasses (0ml)</div>
+      </div>
+
+      <!-- Sleep -->
+      <div class="sleep-card">
+        <div class="section-head"><h2>😴 Sleep Target</h2></div>
+        <div class="sleep-arc">
+          <div class="big-num">8.5</div>
+          <div class="big-label">TARGET HOURS · 10:00 PM → 6:30 AM</div>
+        </div>
+        <div class="sleep-row">
+          <div class="sleep-stat"><div class="ss-num">10 PM</div><div class="ss-label">Bedtime</div></div>
+          <div class="sleep-stat"><div class="ss-num">6:30 AM</div><div class="ss-label">Wake Up</div></div>
+          <div class="sleep-stat"><div class="ss-num">8.5h</div><div class="ss-label">Duration</div></div>
+          <div class="sleep-stat"><div class="ss-num">20°C</div><div class="ss-label">Room Temp</div></div>
+        </div>
+        <div style="padding:12px 0 4px;font-size:12px;color:var(--text3);line-height:1.7;">
+          ⚠️ Rules: No phone in bed · Room dark + cool · No caffeine after 3pm · Same time every day (even weekends)
+        </div>
+      </div>
+
+      <!-- Weekly rules -->
+      <div class="note-area">
+        <div class="note-label">📋 Weekly Non-Negotiables</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.9;">
+          ✅ &nbsp;Sleep by 10pm at least 6/7 nights<br>
+          ✅ &nbsp;Exercise 5 of 7 days (no 2-day misses)<br>
+          ✅ &nbsp;3L water every single day<br>
+          ✅ &nbsp;Eat a real breakfast every day<br>
+          ✅ &nbsp;One full screen-free hour daily<br>
+          ✅ &nbsp;Sunday: 20-min weekly review<br>
+          ✅ &nbsp;One complete rest day (Sunday)
+        </div>
+      </div>
+
+      <!-- Health Vitals to Track -->
+      <div class="note-area">
+        <div class="note-label">🔬 Monthly Health Checks</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.9;">
+          📌 &nbsp;Blood pressure (normal: 120/80)<br>
+          📌 &nbsp;Fasting blood sugar<br>
+          📌 &nbsp;Body weight (once/week, same time)<br>
+          📌 &nbsp;Energy level score (1–10, daily morning)<br>
+          📌 &nbsp;See a doctor if energy is declining despite this plan
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======= JOURNAL PANEL ======= -->
+    <div class="panel" id="panel-journal">
+
+      <div class="note-area">
+        <div class="note-label">⚡ Energy Level Today</div>
+        <div class="energy-row">
+          <button class="energy-btn" onclick="selectEnergy(this,1)">1</button>
+          <button class="energy-btn" onclick="selectEnergy(this,2)">2</button>
+          <button class="energy-btn" onclick="selectEnergy(this,3)">3</button>
+          <button class="energy-btn" onclick="selectEnergy(this,4)">4</button>
+          <button class="energy-btn" onclick="selectEnergy(this,5)">5</button>
+          <button class="energy-btn" onclick="selectEnergy(this,6)">6</button>
+          <button class="energy-btn" onclick="selectEnergy(this,7)">7</button>
+          <button class="energy-btn" onclick="selectEnergy(this,8)">8</button>
+          <button class="energy-btn" onclick="selectEnergy(this,9)">9</button>
+          <button class="energy-btn" onclick="selectEnergy(this,10)">10</button>
+        </div>
+      </div>
+
+      <div class="note-area">
+        <div class="note-label">😊 How Do You Feel Right Now?</div>
+        <div class="mood-row">
+          <button class="mood-btn" onclick="selectMood(this)">😔<div class="mood-label">Low</div></button>
+          <button class="mood-btn" onclick="selectMood(this)">😐<div class="mood-label">Okay</div></button>
+          <button class="mood-btn" onclick="selectMood(this)">🙂<div class="mood-label">Good</div></button>
+          <button class="mood-btn" onclick="selectMood(this)">😄<div class="mood-label">Great</div></button>
+          <button class="mood-btn" onclick="selectMood(this)">🔥<div class="mood-label">On Fire</div></button>
+        </div>
+      </div>
+
+      <div class="note-area">
+        <div class="note-label">🙏 3 Things I'm Grateful For Today</div>
+        <textarea rows="4" placeholder="1. &#10;2. &#10;3. " id="gratitude"></textarea>
+      </div>
+
+      <div class="note-area">
+        <div class="note-label">🎯 My Top 3 Priorities Tomorrow</div>
+        <textarea rows="4" placeholder="1. &#10;2. &#10;3. " id="priorities"></textarea>
+      </div>
+
+      <div class="note-area">
+        <div class="note-label">📝 Evening Reflection</div>
+        <textarea rows="5" placeholder="What went well today? What drained me? What do I want to do differently?" id="reflection"></textarea>
+      </div>
+
+      <div class="note-area">
+        <div class="note-label">💊 Supplements (if any)</div>
+        <textarea rows="2" placeholder="Vitamin D, Magnesium, B12, Omega 3... (consult your doctor)" id="supplements"></textarea>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="switchNav('schedule',this)">
+      <span class="n-icon">📋</span>
+      <span class="n-label">Schedule</span>
+      <div class="n-dot"></div>
+    </button>
+    <button class="nav-btn" onclick="switchNav('diet',this)">
+      <span class="n-icon">🥗</span>
+      <span class="n-label">Diet</span>
+      <div class="n-dot"></div>
+    </button>
+    <button class="nav-btn" onclick="switchNav('exercise',this)">
+      <span class="n-icon">💪</span>
+      <span class="n-label">Exercise</span>
+      <div class="n-dot"></div>
+    </button>
+    <button class="nav-btn" onclick="switchNav('wellness',this)">
+      <span class="n-icon">💧</span>
+      <span class="n-label">Wellness</span>
+      <div class="n-dot"></div>
+    </button>
+    <button class="nav-btn" onclick="switchNav('journal',this)">
+      <span class="n-icon">📓</span>
+      <span class="n-label">Journal</span>
+      <div class="n-dot"></div>
+    </button>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== STATE =====
+const TOTAL_TASKS = 17;
+let tasks = {};
+let waterCount = 0;
+
+// ===== INIT =====
+function init() {
+  // Set today's date
+  const now = new Date();
+  const opts = { month:'short', day:'numeric' };
+  document.getElementById('dateChip').textContent = now.toLocaleDateString('en-US', opts);
+
+  // Highlight today's day
+  const days = ['sun','mon','tue','wed','thu','fri','sat'];
+  const todayKey = 'day-' + days[now.getDay()];
+  const todayEl = document.getElementById(todayKey);
+  if(todayEl) todayEl.classList.add('today');
+
+  // Load state from localStorage
+  try {
+    const saved = JSON.parse(localStorage.getItem('lifeos_tasks') || '{}');
+    const savedDate = localStorage.getItem('lifeos_date');
+    const today = now.toDateString();
+    if(savedDate === today) {
+      tasks = saved;
+    } else {
+      tasks = {};
+      localStorage.setItem('lifeos_date', today);
+    }
+    waterCount = parseInt(localStorage.getItem('lifeos_water') || '0');
+    if(savedDate !== today) waterCount = 0;
+  } catch(e) { tasks = {}; waterCount = 0; }
+
+  // Apply task states
+  Object.keys(tasks).forEach(id => {
+    if(tasks[id]) applyTaskDone(id);
+  });
+
+  buildWaterGlasses();
+  updateProgress();
+
+  // Restore theme
+  const savedTheme = localStorage.getItem('lifeos_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeIcon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+}
+
+// ===== THEME =====
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  document.getElementById('themeIcon').textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('lifeos_theme', next);
+}
+
+// ===== TABS / NAV =====
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function switchNav(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    const names = ['schedule','diet','exercise','wellness','journal'];
+    if(names[i] === name) t.classList.add('active');
+    else t.classList.remove('active');
+  });
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== TASKS =====
+function toggleTask(id) {
+  const card = document.getElementById(id);
+  const check = card.querySelector('.task-check');
+  const isDone = check.classList.contains('checked');
+
+  if(!isDone) {
+    tasks[id] = true;
+    applyTaskDone(id);
+    showToast('✓ Task completed!');
+    confetti(check);
+  } else {
+    tasks[id] = false;
+    card.classList.remove('done');
+    check.classList.remove('checked');
+  }
+  localStorage.setItem('lifeos_tasks', JSON.stringify(tasks));
+  updateProgress();
+}
+
+function applyTaskDone(id) {
+  const card = document.getElementById(id);
+  if(!card) return;
+  card.classList.add('done');
+  card.querySelector('.task-check').classList.add('checked');
+}
+
+function updateProgress() {
+  const done = Object.values(tasks).filter(Boolean).length;
+  const pct = Math.round((done / TOTAL_TASKS) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = done + '/' + TOTAL_TASKS;
+  document.getElementById('statDone').textContent = done;
+  document.getElementById('statLeft').textContent = TOTAL_TASKS - done;
+  document.getElementById('statWater').textContent = waterCount;
+}
+
+function resetTasks() {
+  tasks = {};
+  for(let i=1;i<=TOTAL_TASKS;i++) {
+    const card = document.getElementById('t'+i);
+    if(card) {
+      card.classList.remove('done');
+      card.querySelector('.task-check').classList.remove('checked');
+    }
+  }
+  localStorage.setItem('lifeos_tasks', JSON.stringify(tasks));
+  updateProgress();
+  showToast('🔄 Tasks reset for today');
+}
+
+// ===== WATER =====
+function buildWaterGlasses() {
+  const container = document.getElementById('waterGlasses');
+  container.innerHTML = '';
+  for(let i=0;i<12;i++) {
+    const g = document.createElement('div');
+    g.className = 'glass' + (i < waterCount ? ' filled' : '');
+    g.textContent = '💧';
+    g.onclick = () => toggleGlass(i);
+    container.appendChild(g);
+  }
+  updateWaterCount();
+}
+
+function toggleGlass(idx) {
+  if(idx < waterCount) {
+    waterCount = idx;
+  } else {
+    waterCount = idx + 1;
+  }
+  localStorage.setItem('lifeos_water', waterCount);
+  buildWaterGlasses();
+  updateProgress();
+  showToast('💧 ' + waterCount + '/12 glasses · ' + (waterCount*250) + 'ml');
+}
+
+function updateWaterCount() {
+  document.getElementById('waterCount').textContent = waterCount + ' / 12 glasses (' + (waterCount*250) + 'ml)';
+}
+
+// ===== MOOD / ENERGY =====
+function selectMood(btn) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  showToast('Mood logged ✓');
+}
+
+function selectEnergy(btn, val) {
+  document.querySelectorAll('.energy-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const labels = ['','😞','😔','😐','😐','🙂','🙂','😊','😄','⚡','🔥'];
+  showToast('Energy ' + val + '/10 ' + labels[val]);
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ===== CONFETTI =====
+function confetti(el) {
+  const rect = el.getBoundingClientRect();
+  const colors = ['#6c63ff','#50d9a0','#f0c060','#ff7090','#40d0d8'];
+  for(let i=0;i<8;i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-p';
+    p.style.cssText = `
+      left:${rect.left + rect.width/2 + (Math.random()-0.5)*60}px;
+      top:${rect.top}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-delay:${Math.random()*0.3}s;
+      animation-duration:${0.6+Math.random()*0.4}s;
+    `;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1200);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
